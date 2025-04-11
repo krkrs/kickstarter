@@ -71,6 +71,10 @@ exit
 sudo umount edit/run
 sudo umount edit/dev
 
+# boot tweaks
+sudo sed -i 's/set timeout=30/set timeout=1/' extracted/boot/grub/grub.cfg
+sudo sed -i 's|linux   /casper/vmlinuz file=/cdrom/preseed/xubuntu.seed maybe-ubiquity quiet splash ---|linux   /casper/vmlinuz file=/cdrom/preseed/xubuntu.seed maybe-ubiquity toram ---|' extracted/boot/grub/grub.cfg
+
 # fs
 sudo mount -o loop ${xubuntu_iso} isomount
 sudo rm -r initrdconf/ initrdmount/
