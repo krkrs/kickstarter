@@ -62,6 +62,30 @@ sudo cp /var/cudnn-local-repo-ubuntu2204-9.9.0/cudnn-*-keyring.gpg /usr/share/ke
 sudo apt-get update
 sudo apt-get -y install cudnn cuda-drivers
 
+rm -r var/cud* *.deb
+
+# exo
+mkdir -p /root/.cache
+
+# na wszelki
+apt install --reinstall linux-hwe-6.8-headers-6.8.0-40 linux-hwe-6.8-headers-6.8.0-40 linux-headers-6.8.0-40-generic linux-image-6.8.0-40-generic linux-modules-6.8.0-40-generic linux-modules-extra-6.8.0-40-generic linux-tools-6.8.0-40-generic -y
+
+# purge manuals
+find /usr/share/doc -depth -type f ! -name copyright|xargs rm || true
+find /usr/share/doc -empty|xargs rmdir || true
+rm -rf /usr/share/groff/* /usr/share/info/*
+rm -rf /usr/share/lintian/* /usr/share/linda/* /var/cache/man/*
+rm -rf /usr/share/man/*
+
+# cleanup
+apt-get autopurge -y
+apt clean
+apt-get clean
+rm -rf /tmp/* ~/.bash_history
+rm /var/lib/dbus/machine-id
+rm /sbin/initctl
+dpkg-divert --rename --remove /sbin/initctl
+
 # exit chroot
 umount /proc
 umount /sys
