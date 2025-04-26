@@ -29,8 +29,30 @@ echo "deb http://archive.ubuntu.com/ubuntu/ jammy-security main restricted unive
 echo "deb http://archive.ubuntu.com/ubuntu/ jammy-backports main restricted universe multiverse" >> /etc/apt/sources.list
 echo "deb http://archive.canonical.com/ubuntu/ jammy partner" >> /etc/apt/sources.list
 
+# purge
+sudo snap disable core20
+sudo snap disable lxd
+sudo snap disable snapd
+cd /var/snap
+sudo umount *
+cd /
+sudo snap remove core20
+sudo snap remove lxd
+sudo snap remove snapd
+sudo snap remove core20
+sudo snap remove snapd
 apt -y --auto-remove purge thunderbird libreoffice* cups* gimp* modemmanager snapd remmina ppp transmission-common \
     language-pack-de language-pack-es language-pack-fr  language-pack-pt  language-pack-zh*
+
+# purge 2a
+apt -y --auto-remove purge gnome-disk-utility gnome-accessibility-themes gnome-font-viewer gnome-sudoku gparted gnome-themes-extra language-pack-bn language-pack-hi language-pack-ja language-pack-xh laptop-detect manpages memtest86+ p7zip-full pulseaudio rhythmbox synaptic xfce4-task* pipewire xfburn bluez btrfs-progs language-pack-it language-pack-ru zfs-initramfs* zfs-zed* zfsutils-linux* yelp* yelp-xsl* \
+       xubuntu-community-wallpapers-jammy xfsprogs unattended-upgrades speech* \
+       apparmor cryptsetup* xfce4-screenshooter xfce4-screensaver xfce4-notes xfce4-clipman xfce4-*-plugin xfce4-dict bluez* gnome-mines gnome-menus gnome-system-tools* hexchat \
+       mate-calc pastebinit xubuntu-docs doc-base lightdm gdm3 xubuntu-desktop xfce4* modemmanager xubuntu-wallpapers thunar plymouth printer-driver* tumbler language-pack-gnome-en alsa-base adwaita-icon-theme-full \
+       fonts* adwaita-icon-theme dmz-cursor-theme ftp ubiquity*
+
+# no gui
+sudo systemctl set-default multi-user.target
 
 # update i ręczne usunięcie nowego kernela
 apt update
