@@ -51,6 +51,13 @@ apt -y --auto-remove purge gnome-disk-utility gnome-accessibility-themes gnome-f
        mate-calc pastebinit xubuntu-docs doc-base lightdm gdm3 xubuntu-desktop xfce4* modemmanager xubuntu-wallpapers thunar plymouth printer-driver* tumbler language-pack-gnome-en alsa-base adwaita-icon-theme-full \
        fonts* adwaita-icon-theme dmz-cursor-theme ftp ubiquity*
 
+# purge 2b
+apt -y --auto-remove purge gnome-disk-utility gnome-accessibility-themes gnome-font-viewer gnome-sudoku gparted gnome-themes-extra language-pack-bn language-pack-hi language-pack-ja language-pack-xh laptop-detect manpages memtest86+ p7zip-full pulseaudio rhythmbox synaptic xfce4-task* pipewire xfburn bluez btrfs-progs zfs-initramfs* zfs-zed* zfsutils-linux* yelp* yelp-xsl* \
+       xubuntu-community-wallpapers-jammy xfsprogs unattended-upgrades speech* \
+       apparmor cryptsetup* xfce4-screenshooter xfce4-screensaver xfce4-notes xfce4-clipman xfce4-*-plugin xfce4-dict bluez* gnome-mines gnome-menus gnome-system-tools* hexchat \
+       mate-calc pastebinit xubuntu-docs doc-base lightdm xubuntu-desktop xfce4* modemmanager xubuntu-wallpapers thunar plymouth printer-driver* tumbler language-pack-gnome-en alsa-base adwaita-icon-theme-full \
+       fonts* adwaita-icon-theme dmz-cursor-theme ftp ubiquity*
+
 # no gui
 sudo systemctl set-default multi-user.target
 
@@ -153,7 +160,7 @@ sudo rm extracted/casper/filesystem.squashfs.gpg
 sudo mksquashfs edit extracted/casper/filesystem.squashfs -comp xz
 sudo printf $(du -sx --block-size=1 edit | cut -f1) > extracted/casper/filesystem.size
 # sudo nano extracted/README.diskdefines
-version="0.9.4"
+version="0.9.11"
 echo "#define DISKNAME  EXObuntu ${version} Ubuntu Remix amd64" > extracted/README.diskdefines
 echo "#define TYPE  binary" >> extracted/README.diskdefines
 echo "#define TYPEbinary  1" >> extracted/README.diskdefines
